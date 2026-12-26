@@ -68,6 +68,12 @@ if (isValid)
     Console.WriteLine("Employee Name: " + EmployeeName);
     Console.WriteLine("Net Sales: " + NetSales);
     Console.WriteLine("------------------------------------------------------------");
+    Console.WriteLine("Gross Sales : " + GrossSales);
+    Console.WriteLine("Return Products : " + ReturnProducts);
+    Console.WriteLine("Net Sales : " + NetSales);
+    Console.WriteLine("Monthly Target : " + SalesTarget);
+    Console.WriteLine("Target Achievement : " + AchievementPercentage);
+    Console.WriteLine("Commission Rate : " + rate);
 
 }
 else
