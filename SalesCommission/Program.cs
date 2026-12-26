@@ -29,7 +29,11 @@ else if (ReturnProducts > GrossSales)
     isValid = false;
     errorMessage += "Return Products cannot exceed Gross Sales.\n";
 }
-
+else if (SalesTarget <= 0)
+{
+    isValid = false;
+    errorMessage += "Sales Target cannot be zero or negative.\n";
+}
 
 if (isValid)
 {
