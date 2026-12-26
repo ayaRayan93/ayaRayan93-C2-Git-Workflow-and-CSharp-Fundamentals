@@ -66,7 +66,7 @@ if (isValid)
     Console.WriteLine("===============MONTHLY SALES COMPENSATION REPORT============");
     Console.WriteLine("============================================================");
     Console.WriteLine("Employee Name             : " + EmployeeName);
-    Console.WriteLine("Net Sales                 : " + NetSales);
+    Console.WriteLine("Basic Salary                 : " + BaseSalary);
     Console.WriteLine("------------------------------------------------------------");
     Console.WriteLine("Gross Sales               : " + GrossSales);
     Console.WriteLine("Return Products           : " + ReturnProducts);
@@ -74,6 +74,16 @@ if (isValid)
     Console.WriteLine("Monthly Target            : " + SalesTarget);
     Console.WriteLine("Target Achievement        : " + AchievementPercentage);
     Console.WriteLine("Commission Rate           : " + rate);
+    Console.WriteLine("Return Rate               : " + ReturnRate);
+    Console.WriteLine("------------------------------------------------------------");
+    Console.WriteLine("Commission Rate           : " );
+    Console.WriteLine("Original Commission       : " );
+    Console.WriteLine("Commission Deduction      : " );
+    Console.WriteLine("Final Commission          : ");
+    Console.WriteLine("Performance Bonus         : ");
+    Console.WriteLine("------------------------------------------------------------");
+
+
 
 }
 else
