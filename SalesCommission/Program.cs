@@ -13,6 +13,7 @@ if (isValid)
 {
     //===========CALCULATIONS==========
     double NetSales = GrossSales - ReturnProducts;
+    decimal AchievementPercentage = (decimal)(NetSales / SalesTarget) * 100;
 
     //===========REPORT==========
 
