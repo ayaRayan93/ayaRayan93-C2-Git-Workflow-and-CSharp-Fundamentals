@@ -9,6 +9,28 @@ double SalesTarget = 120000;
 bool isValid = true;
 string errorMessage = "";
 
+if(BaseSalary<0)
+{
+    isValid = false;
+    errorMessage += "Base Salary cannot be negative.\n";
+}
+else if(GrossSales < 0)
+{
+    isValid = false;
+    errorMessage += "Gross Sales cannot be negative.\n";
+}
+else if (ReturnProducts < 0)
+{
+    isValid = false;
+    errorMessage += "Return Products cannot be negative.\n";
+}
+else if (ReturnProducts > GrossSales)
+{
+    isValid = false;
+    errorMessage += "Return Products cannot exceed Gross Sales.\n";
+}
+
+
 if (isValid)
 {
     //===========CALCULATIONS==========
