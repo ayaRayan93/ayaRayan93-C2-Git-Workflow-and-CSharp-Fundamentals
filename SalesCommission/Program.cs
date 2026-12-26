@@ -1,7 +1,7 @@
 ﻿//==========Employee and sales data=============
 
 string EmployeeName = "Mona Adel";
-double BaseSalary = -500;
+double BaseSalary = 8000;
 double GrossSales = 210000;
 double ReturnProducts = 6000;
 double SalesTarget = 120000;
@@ -65,15 +65,15 @@ if (isValid)
     Console.WriteLine("============================================================");
     Console.WriteLine("===============MONTHLY SALES COMPENSATION REPORT============");
     Console.WriteLine("============================================================");
-    Console.WriteLine("Employee Name: " + EmployeeName);
-    Console.WriteLine("Net Sales: " + NetSales);
+    Console.WriteLine("Employee Name             : " + EmployeeName);
+    Console.WriteLine("Net Sales                 : " + NetSales);
     Console.WriteLine("------------------------------------------------------------");
-    Console.WriteLine("Gross Sales : " + GrossSales);
-    Console.WriteLine("Return Products : " + ReturnProducts);
-    Console.WriteLine("Net Sales : " + NetSales);
-    Console.WriteLine("Monthly Target : " + SalesTarget);
-    Console.WriteLine("Target Achievement : " + AchievementPercentage);
-    Console.WriteLine("Commission Rate : " + rate);
+    Console.WriteLine("Gross Sales               : " + GrossSales);
+    Console.WriteLine("Return Products           : " + ReturnProducts);
+    Console.WriteLine("Net Sales                 : " + NetSales);
+    Console.WriteLine("Monthly Target            : " + SalesTarget);
+    Console.WriteLine("Target Achievement        : " + AchievementPercentage);
+    Console.WriteLine("Commission Rate           : " + rate);
 
 }
 else
