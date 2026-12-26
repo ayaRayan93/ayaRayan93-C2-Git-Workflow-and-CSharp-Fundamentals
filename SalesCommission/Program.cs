@@ -1,7 +1,7 @@
 ﻿//==========Employee and sales data=============
 
 string EmployeeName = "Mona Adel";
-double BaseSalary = 8000;
+double BaseSalary = -500;
 double GrossSales = 210000;
 double ReturnProducts = 6000;
 double SalesTarget = 120000;
@@ -47,5 +47,5 @@ if (isValid)
 }
 else
 {
-
+    Console.WriteLine("Error(s):\n" + errorMessage);
 }
