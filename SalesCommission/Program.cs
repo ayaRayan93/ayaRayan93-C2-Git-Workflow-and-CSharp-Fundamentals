@@ -62,9 +62,13 @@ if (isValid)
 
 
     //===========REPORT==========
-
+    Console.WriteLine("============================================================");
+    Console.WriteLine("===============MONTHLY SALES COMPENSATION REPORT============");
+    Console.WriteLine("============================================================");
     Console.WriteLine("Employee Name: " + EmployeeName);
     Console.WriteLine("Net Sales: " + NetSales);
+    Console.WriteLine("------------------------------------------------------------");
+
 }
 else
 {
