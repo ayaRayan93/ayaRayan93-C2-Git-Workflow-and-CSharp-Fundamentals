@@ -58,6 +58,7 @@ if (isValid)
         rate = 0.08m; // 10% commission rate
     }
 
+    decimal ReturnRate = (decimal)(ReturnProducts / GrossSales) * 100;
 
 
     //===========REPORT==========
