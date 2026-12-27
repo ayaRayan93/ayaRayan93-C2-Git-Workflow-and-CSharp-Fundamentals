@@ -58,7 +58,11 @@ if (isValid)
         rate = 0.08m; 
     }
 
-    decimal ReturnRate = (decimal)(ReturnProducts / GrossSales) * 100;
+    decimal ReturnRate = 0;
+    if(GrossSales > 0)
+    {
+        ReturnRate=(decimal)(ReturnProducts / GrossSales) * 100;
+    }
 
 
     //===========REPORT==========
