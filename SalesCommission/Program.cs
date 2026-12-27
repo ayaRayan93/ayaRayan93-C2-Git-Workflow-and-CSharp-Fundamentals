@@ -63,7 +63,7 @@ if (isValid)
     {
         ReturnRate=(decimal)(ReturnProducts / GrossSales) * 100;
     }
-
+    int Bonus = 0;
     if (ReturnRate < 5 && AchievementPercentage >= 150)
     {
         Bonus = 2000;
