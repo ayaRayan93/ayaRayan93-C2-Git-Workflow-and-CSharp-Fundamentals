@@ -1,10 +1,10 @@
 ﻿//==========Employee and sales data=============
 
 string EmployeeName = "Mona Adel";
-double BaseSalary = 8000;
-double GrossSales = 210000;
-double ReturnProducts = 6000;
-double SalesTarget = 120000;
+decimal BaseSalary = 8000;
+decimal GrossSales = 210000;
+decimal ReturnProducts = 6000;
+decimal SalesTarget = 120000;
 //=============VALIDATION==============
 bool isValid = true;
 string errorMessage = "";
@@ -38,8 +38,8 @@ else if (SalesTarget <= 0)
 if (isValid)
 {
     //===========CALCULATIONS==========
-    double NetSales = GrossSales - ReturnProducts;
-    decimal AchievementPercentage = (decimal)(NetSales / SalesTarget) * 100;
+    decimal NetSales = GrossSales - ReturnProducts;
+    decimal AchievementPercentage = NetSales / SalesTarget * 100;
     decimal rate = 0;
     if (AchievementPercentage < 50)
     {
@@ -64,13 +64,19 @@ if (isValid)
         ReturnRate=(decimal)(ReturnProducts / GrossSales) * 100;
     }
 
+    if (ReturnRate < 5 && AchievementPercentage >= 150)
+    {
+        Bonus = 2000;
+    }
+    decimal OriginalCommission = NetSales * rate;
+    decimal FinalCompensation = BaseSalary + OriginalCommission+Bonus;
 
     //===========REPORT==========
     Console.WriteLine("============================================================");
     Console.WriteLine("===============MONTHLY SALES COMPENSATION REPORT============");
     Console.WriteLine("============================================================");
     Console.WriteLine("Employee Name             : " + EmployeeName);
-    Console.WriteLine("Basic Salary                 : " + BaseSalary);
+    Console.WriteLine("Basic Salary              : " + BaseSalary);
     Console.WriteLine("------------------------------------------------------------");
     Console.WriteLine("Gross Sales               : " + GrossSales);
     Console.WriteLine("Return Products           : " + ReturnProducts);
@@ -84,8 +90,10 @@ if (isValid)
     Console.WriteLine("Original Commission       : " );
     Console.WriteLine("Commission Deduction      : " );
     Console.WriteLine("Final Commission          : ");
-    Console.WriteLine("Performance Bonus         : ");
+    Console.WriteLine("Performance Bonus         : " + Bonus);
     Console.WriteLine("------------------------------------------------------------");
+    Console.WriteLine("Final Compensation        : " + FinalCompensation);
+
 
 
 
