@@ -83,11 +83,10 @@ if (isValid)
     Console.WriteLine("Net Sales                 : " + NetSales);
     Console.WriteLine("Monthly Target            : " + SalesTarget);
     Console.WriteLine("Target Achievement        : " + AchievementPercentage);
-    Console.WriteLine("Commission Rate           : " + rate);
     Console.WriteLine("Return Rate               : " + ReturnRate);
     Console.WriteLine("------------------------------------------------------------");
-    Console.WriteLine("Commission Rate           : " );
-    Console.WriteLine("Original Commission       : " );
+    Console.WriteLine("Commission Rate           : " + rate);
+    Console.WriteLine("Original Commission       : " + OriginalCommission);
     Console.WriteLine("Commission Deduction      : " );
     Console.WriteLine("Final Commission          : ");
     Console.WriteLine("Performance Bonus         : " + Bonus);
