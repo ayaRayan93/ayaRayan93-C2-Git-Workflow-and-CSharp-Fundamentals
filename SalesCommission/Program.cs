@@ -43,19 +43,19 @@ if (isValid)
     decimal rate = 0;
     if (AchievementPercentage < 50)
     {
-        rate = 0; // 5% commission rate
+        rate = 0; 
     }
     else if(AchievementPercentage >= 50 && AchievementPercentage < 100)
     {
-        rate = 0.02m; // 5% commission rate
+        rate = 0.02m; 
     }
     else if(AchievementPercentage >= 100 && AchievementPercentage < 150)
     {
-        rate = 0.05m; // 5% commission rate
+        rate = 0.05m; 
     }
     else if (AchievementPercentage >= 150)
     {
-        rate = 0.08m; // 10% commission rate
+        rate = 0.08m; 
     }
 
     decimal ReturnRate = (decimal)(ReturnProducts / GrossSales) * 100;
