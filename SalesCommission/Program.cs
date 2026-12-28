@@ -73,7 +73,7 @@ if (isValid)
 
     //===========REPORT==========
     Console.WriteLine("============================================================");
-    Console.WriteLine("===============MONTHLY SALES COMPENSATION REPORT============");
+    Console.WriteLine("====================SALES COMMISSION REPORT=================");
     Console.WriteLine("============================================================");
     Console.WriteLine("Employee Name             : " + EmployeeName);
     Console.WriteLine("Basic Salary              : " + BaseSalary);
