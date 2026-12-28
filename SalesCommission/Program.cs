@@ -41,21 +41,26 @@ if (isValid)
     decimal NetSales = GrossSales - ReturnProducts;
     decimal AchievementPercentage = NetSales / SalesTarget * 100;
     decimal rate = 0;
+    string PerformanceStatus = "";
     if (AchievementPercentage < 50)
     {
-        rate = 0; 
+        rate = 0;
+        PerformanceStatus = "Needs Improvement";
     }
     else if(AchievementPercentage >= 50 && AchievementPercentage < 100)
     {
-        rate = 0.02m; 
+        rate = 0.02m;
+        PerformanceStatus = "Below Target";
     }
     else if(AchievementPercentage >= 100 && AchievementPercentage < 150)
     {
         rate = 0.05m; 
+        PerformanceStatus = "Target Achieved";
     }
     else if (AchievementPercentage >= 150)
     {
-        rate = 0.08m; 
+        rate = 0.1m; 
+        PerformanceStatus = "Outstanding";
     }
 
     decimal ReturnRate = 0;
@@ -70,6 +75,8 @@ if (isValid)
     }
     decimal OriginalCommission = NetSales * rate;
     decimal FinalCompensation = BaseSalary + OriginalCommission+Bonus;
+
+   
 
     //===========REPORT==========
     Console.WriteLine("============================================================");
@@ -92,6 +99,7 @@ if (isValid)
     Console.WriteLine("Performance Bonus         : " + Bonus);
     Console.WriteLine("------------------------------------------------------------");
     Console.WriteLine("Final Compensation        : " + FinalCompensation);
+    Console.WriteLine("Performance Status        : " + PerformanceStatus);
 
 
 
