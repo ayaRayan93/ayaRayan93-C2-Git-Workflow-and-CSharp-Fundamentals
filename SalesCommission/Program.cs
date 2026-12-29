@@ -71,7 +71,7 @@ if (isValid)
     int Bonus = 0;
     if (ReturnRate < 5 && AchievementPercentage >= 150)
     {
-        Bonus = 2000;
+        Bonus = 3000;
     }
     decimal OriginalCommission = NetSales * rate;
     decimal FinalCompensation = BaseSalary + OriginalCommission+Bonus;
