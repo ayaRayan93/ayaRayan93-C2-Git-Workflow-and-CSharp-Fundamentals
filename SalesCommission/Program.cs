@@ -1,46 +1,46 @@
 ﻿//==========Employee and sales data=============
 
-string EmployeeName = "Mona Adel";
-decimal BaseSalary = 8000;
-decimal GrossSales = 210000;
-decimal ReturnProducts = 6000;
-decimal SalesTarget = 120000;
+string employeeName = "Mona Adel";
+decimal baseSalary = 8000;
+decimal grossSales = 210000;
+decimal returnProducts = 6000;
+decimal salesTarget = 120000;
 //=============VALIDATION==============
 bool isValid = true;
 string errorMessage = "";
 
-if(BaseSalary<0)
+if(baseSalary<0)
 {
     isValid = false;
-    errorMessage += "Base Salary cannot be negative.\n";
+    errorMessage = "Error: Basic salary cannot be negative.\n";
 }
-else if(GrossSales < 0)
+else if(grossSales < 0)
 {
     isValid = false;
-    errorMessage += "Gross Sales cannot be negative.\n";
+    errorMessage = "Error: Gross sales cannot be negative.\n";
 }
-else if (ReturnProducts < 0)
+else if (returnProducts < 0)
 {
     isValid = false;
-    errorMessage += "Return Products cannot be negative.\n";
+    errorMessage = "Error: Return Products cannot be negative.\n";
 }
-else if (ReturnProducts > GrossSales)
+else if (returnProducts > grossSales)
 {
     isValid = false;
-    errorMessage += "Return Products cannot exceed Gross Sales.\n";
+    errorMessage = "Error: Return Products cannot exceed Gross Sales.\n";
 }
-else if (SalesTarget <= 0)
+else if (salesTarget <= 0)
 {
     isValid = false;
-    errorMessage += "Sales Target cannot be zero or negative.\n";
+    errorMessage = "Error: Monthly target must be greater than zero.\n";
 }
 
 if (isValid)
 {
     //===========CALCULATIONS==========
-    decimal NetSales = GrossSales - ReturnProducts;
-    decimal AchievementPercentage = NetSales / SalesTarget * 100;
-    decimal rate = 0;
+    decimal NetSales = grossSales - returnProducts;
+    decimal AchievementPercentage = NetSales / salesTarget * 100;
+    int rate = 0;
     string PerformanceStatus = "";
     if (AchievementPercentage < 50)
     {
@@ -49,57 +49,73 @@ if (isValid)
     }
     else if(AchievementPercentage >= 50 && AchievementPercentage < 100)
     {
-        rate = 0.02m;
+        rate = 2;
         PerformanceStatus = "Below Target";
     }
     else if(AchievementPercentage >= 100 && AchievementPercentage < 150)
     {
-        rate = 0.05m; 
+        rate = 5; 
         PerformanceStatus = "Target Achieved";
     }
     else if (AchievementPercentage >= 150)
     {
-        rate = 0.1m; 
+        rate = 8; 
         PerformanceStatus = "Outstanding";
     }
 
     decimal ReturnRate = 0;
-    if(GrossSales > 0)
+    if(grossSales > 0)
     {
-        ReturnRate=(decimal)(ReturnProducts / GrossSales) * 100;
+        ReturnRate=returnProducts / grossSales * 100;
     }
     int Bonus = 0;
-    if (ReturnRate < 5 && AchievementPercentage >= 150)
+    if (ReturnRate <= 5 && AchievementPercentage >= 150)
     {
         Bonus = 2000;
     }
+   
     decimal OriginalCommission = NetSales * rate;
-    decimal FinalCompensation = BaseSalary + OriginalCommission+Bonus;
+    decimal CommissionDeduction = 0;
+    if (ReturnRate > 10)
+    {
+       CommissionDeduction = OriginalCommission * (50 / 100);
+    }
+    else if (ReturnRate== 10)
+    {
+        CommissionDeduction = 0;
+    }
+    else
+    {
+       CommissionDeduction = OriginalCommission * (ReturnRate / 100);
+    }
+
+    decimal FinalCommission = OriginalCommission - CommissionDeduction;
+    decimal FinalCompensation = baseSalary + FinalCommission + Bonus;
 
    
 
     //===========REPORT==========
-    Console.WriteLine("============================================================");
-    Console.WriteLine("===============MONTHLY SALES COMPENSATION REPORT============");
-    Console.WriteLine("============================================================");
-    Console.WriteLine("Employee Name             : " + EmployeeName);
-    Console.WriteLine("Basic Salary              : " + BaseSalary);
-    Console.WriteLine("------------------------------------------------------------");
-    Console.WriteLine("Gross Sales               : " + GrossSales);
-    Console.WriteLine("Return Products           : " + ReturnProducts);
-    Console.WriteLine("Net Sales                 : " + NetSales);
-    Console.WriteLine("Monthly Target            : " + SalesTarget);
-    Console.WriteLine("Target Achievement        : " + AchievementPercentage);
-    Console.WriteLine("Return Rate               : " + ReturnRate);
-    Console.WriteLine("------------------------------------------------------------");
-    Console.WriteLine("Commission Rate           : " + rate);
-    Console.WriteLine("Original Commission       : " + OriginalCommission);
-    Console.WriteLine("Commission Deduction      : " );
-    Console.WriteLine("Final Commission          : ");
-    Console.WriteLine("Performance Bonus         : " + Bonus);
-    Console.WriteLine("------------------------------------------------------------");
-    Console.WriteLine("Final Compensation        : " + FinalCompensation);
-    Console.WriteLine("Performance Status        : " + PerformanceStatus);
+    Console.WriteLine(" ============================================================");
+    Console.WriteLine(" ===============MONTHLY SALES COMPENSATION REPORT============");
+    Console.WriteLine(" ============================================================");
+    Console.WriteLine(" Employee Name             : " + employeeName);
+    Console.WriteLine(" Basic Salary              : " + baseSalary.ToString("N2")+"EGP");
+    Console.WriteLine(" ------------------------------------------------------------");
+    Console.WriteLine(" Gross Sales               : " + grossSales.ToString("N2")+" EGP");
+    Console.WriteLine(" Return Products           : " + returnProducts.ToString("N2")+" EGP");
+    Console.WriteLine(" Net Sales                 : " + NetSales.ToString("N2")+" EGP");
+    Console.WriteLine(" Monthly Target            : " + salesTarget.ToString("N2")+" EGP");
+    Console.WriteLine(" Target Achievement        : " + AchievementPercentage.ToString("N2")+"%");
+    Console.WriteLine(" Return Rate               : " + ReturnRate.ToString("N2")+"%");
+    Console.WriteLine(" ------------------------------------------------------------");
+    Console.WriteLine(" Commission Rate           : " + rate+"%");
+    Console.WriteLine(" Original Commission       : " + OriginalCommission.ToString("N2")+" EGP");
+    Console.WriteLine(" Commission Deduction      : " + CommissionDeduction.ToString("N2")+" EGP");
+    Console.WriteLine(" Final Commission          : " + FinalCommission.ToString("N2")+" EGP");
+    Console.WriteLine(" Performance Bonus         : " + Bonus.ToString("N2")+" EGP");
+    Console.WriteLine(" ------------------------------------------------------------");
+    Console.WriteLine(" Final Compensation        : " + FinalCompensation.ToString("N2")+" EGP");
+    Console.WriteLine(" Performance Status        : " + PerformanceStatus);
 
 
 
